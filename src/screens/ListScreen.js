@@ -14,11 +14,10 @@ export default function ListScreen({ navigation }) {
     setLoading(true);
     setError(null);
     try {
-      // ───────── BOŞLUK 1 (3–4 satır) ─────────
-      // 1. API_URL'e fetch ile istek at, cevabı bekle (await)
-      // 2. cevabı .json() ile nesneye çevir (bu da await ister)
-      // 3. gelen nesnedeki results dizisini questions state'ine yaz
-      // ─────────────────────────────────────────
+      const response = await fetch(API_URL);
+      const data = await response.json();
+      // API'den gelen soruların dizisi data.results içinde
+      setQuestions(data.results);
     } catch (e) {
       // İnternet yoksa fetch hata fırlatır ve buraya düşeriz
       setError('Sorular yüklenemedi. İnternet bağlantını kontrol et.');
@@ -57,12 +56,13 @@ export default function ListScreen({ navigation }) {
     <FlatList
       data={questions}
       contentContainerStyle={styles.listContent}
-      // ───────── BOŞLUK 2 (6–9 satır) ─────────
-      // keyExtractor: her satırın anahtarı sorunun metni olsun
-      // renderItem: her satır bir Pressable olsun (stil: styles.card)
-      //   • içinde soru metni (styles.question) ve difficulty (styles.difficulty)
-      //   • basınca Detay ekranına git, soruyu { question: item } olarak gönder
-      // ─────────────────────────────────────────
+      keyExtractor={item => item.question}
+      renderItem={({ item }) => (
+        <Pressable style={styles.card} onPress={() => navigation.navigate('Detail', { question: item })}>
+          <Text style={styles.question}>{item.question}</Text>
+          <Text style={styles.difficulty}>Zorluk: {item.difficulty}</Text>
+        </Pressable>
+      )}
     />
   );
 }
