@@ -1,1 +1,3 @@
-# AtlasTrivia-Quiz
+AtlasTrivia-Quiz
+
+Coğrafi quiz amaçlı mobil uygulama
